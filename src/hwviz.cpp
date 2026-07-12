@@ -25,16 +25,13 @@ void HWVisualizer::watch(std::initializer_list<uint8_t> pinList) {
 
 void HWVisualizer::pump() {
     if (!stream || watch_count == 0) return;
-
     state_mask = 0;
-    
-    // Pack hardware states into the 16-bit mask
-    for (uint8_t i = 0; i < watch_count; i++) {
+
+        for (uint8_t i = 0; i < watch_count; i++) {
         if (digitalRead(pins[i])) {
             state_mask |= (1U << i);
         }
     }
-
     // Blast the 4-byte frame: Sync 'V', Sync 'Z', Low Byte, High Byte
     stream->write('V');
     stream->write('Z');
