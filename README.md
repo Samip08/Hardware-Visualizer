@@ -1,0 +1,1 @@
+python python/tui.py --port COM3 --names "M3_L, M3_R, M1_L, M1_R"
